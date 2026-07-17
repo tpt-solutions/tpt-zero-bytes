@@ -9,6 +9,7 @@ readme = "README.md"
 description = "Consistent Overhead Byte Stuffing for reliable embedded serial comms, #![no_std]"
 keywords = ["cobs", "framing", "serial", "no-std"]
 categories = ["encoding", "no-std", "embedded"]
+exclude = ["proptest-regressions"]
 
 [dependencies]
 

@@ -16,26 +16,26 @@ in this workspace depends on another.
 
 | Crate | Purpose |
 | --- | --- |
-| [`tpt-zero-base64`](crates/tpt-zero-base64) | Standard and URL-safe Base64 encoding/decoding via lookup tables |
-| [`tpt-zero-hex`](crates/tpt-zero-hex) | Zero-allocation hexadecimal encoding and decoding |
+| [`tpt-zero-base64`](crates/tpt-zero-base64) | Standard and URL-safe Base64 encoding/decoding using lookup tables |
+| [`tpt-zero-hex`](crates/tpt-zero-hex) | Blazing-fast, zero-allocation hexadecimal encoding and decoding |
 | [`tpt-zero-endian`](crates/tpt-zero-endian) | Zero-cost, const-evaluable byte-order (endianness) conversion |
 | [`tpt-zero-varint`](crates/tpt-zero-varint) | Variable-length integer (LEB128) encoding for compact payloads |
 | [`tpt-zero-crc`](crates/tpt-zero-crc) | CRC8, CRC16, and CRC32 calculations for data integrity |
 | [`tpt-zero-checksum`](crates/tpt-zero-checksum) | Adler-32 and Fletcher checksums |
 | [`tpt-zero-fnv`](crates/tpt-zero-fnv) | FNV-1a hashing, optimized for no_std hash maps |
-| [`tpt-zero-siphash`](crates/tpt-zero-siphash) | SipHash implementation for HashDoS resistance |
+| [`tpt-zero-siphash`](crates/tpt-zero-siphash) | SipHash-1-3 and SipHash-2-4 for HashDoS resistance |
 | [`tpt-zero-murmur`](crates/tpt-zero-murmur) | MurmurHash3 for general non-cryptographic hashing |
 | [`tpt-zero-xxhash`](crates/tpt-zero-xxhash) | Pure Rust XXH32/XXH64 implementation |
 | [`tpt-zero-cobs`](crates/tpt-zero-cobs) | Consistent Overhead Byte Stuffing for reliable embedded serial comms |
 | [`tpt-zero-bitset`](crates/tpt-zero-bitset) | Fixed-size, highly optimized bit arrays for state tracking |
-| [`tpt-zero-bitfield`](crates/tpt-zero-bitfield) | Compile-time / runtime safe bitfield accessors |
-| [`tpt-zero-bytes`](crates/tpt-zero-bytes) | Safe byte slice manipulation utilities (split, copy, compare) |
-| [`tpt-zero-mem`](crates/tpt-zero-mem) | Safe, no_std memory utilities (e.g. secure zeroing) |
-| [`tpt-zero-uuid`](crates/tpt-zero-uuid) | UUID v4 generation and parsing via pure math |
+| [`tpt-zero-bitfield`](crates/tpt-zero-bitfield) | Compile-time or runtime safe bitfield accessors |
+| [`tpt-zero-bytes`](crates/tpt-zero-bytes) | Safe byte slice manipulation utilities (split, copy, compare, find) |
+| [`tpt-zero-mem`](crates/tpt-zero-mem) | Safe, no_std memory utilities including secure (non-elidable) zeroing |
+| [`tpt-zero-uuid`](crates/tpt-zero-uuid) | UUID generation and parsing via pure math |
 | [`tpt-zero-bloom`](crates/tpt-zero-bloom) | Fixed-size Bloom filter for probabilistic set membership |
 | [`tpt-zero-mac`](crates/tpt-zero-mac) | MAC address parsing and formatting |
-| [`tpt-zero-ip`](crates/tpt-zero-ip) | IPv4/IPv6 address parsing and manipulation (pure core) |
-| [`tpt-zero-compact`](crates/tpt-zero-compact) | Compact integer encoding for network payloads |
+| [`tpt-zero-ip`](crates/tpt-zero-ip) | IPv4/IPv6 address parsing and manipulation, pure core |
+| [`tpt-zero-compact`](crates/tpt-zero-compact) | Compact integer encoding for network payloads (SCALE-style) |
 
 ## Design
 

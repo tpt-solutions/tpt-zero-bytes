@@ -35,39 +35,26 @@
       (`crates/tpt-zero-mem`)
 - [x] `tpt-zero-compact`: compact integer encoding for network payloads.
       (`crates/tpt-zero-compact`)
-- [ ] **Milestone:** all 7 crates build clean, `cargo test --workspace`
-      passes for this phase, round-trip proptests pass. All 7 `cargo test`
-      clean individually, but blocked on workspace-wide
-      `cargo fmt --all -- --check` (currently dirty across several crates,
-      including tpt-zero-varint and tpt-zero-endian in this phase — run
-      `cargo fmt --all` and recheck).
+- [x] **Milestone:** all 7 crates build clean, `cargo test --workspace`
+      passes for this phase, round-trip proptests pass. Workspace-wide
+      `cargo fmt --all -- --check` is now clean.
 
 ## Phase 2: Integrity & hashing (7 crates)
 - [x] `tpt-zero-crc`: CRC-8, CRC-16, CRC-32 (CRC-32/ISO-HDLC), verified
       against the standard `"123456789"` check vectors. (`crates/tpt-zero-crc`)
 - [x] `tpt-zero-checksum`: Adler-32 and Fletcher-16/32, reference vectors.
       (`crates/tpt-zero-checksum`)
-- [ ] `tpt-zero-fnv`: FNV-1a (32/64-bit) with a `core::hash::Hasher` impl for
-      no_std hash maps, reference vectors. (`crates/tpt-zero-fnv`) — implemented
-      but `cargo test -p tpt-zero-fnv` fails 3/5 tests; hash values don't
-      match published FNV-1a vectors, needs debugging.
-- [ ] `tpt-zero-siphash`: SipHash-1-3/2-4, reference vectors from the
-      original paper's test suite. (`crates/tpt-zero-siphash`) — implemented but
-      `cargo test -p tpt-zero-siphash` fails 2/3 tests against the reference
-      vectors, needs debugging.
-- [ ] `tpt-zero-murmur`: MurmurHash3 (x86_32, x86_128), reference vectors.
-      (`crates/tpt-zero-murmur`) — implemented but `cargo test -p tpt-zero-murmur`
-      fails 1/3 tests against the reference vectors, needs debugging.
-- [ ] `tpt-zero-xxhash`: XXH32/XXH64, reference vectors (seed 0). (`crates/tpt-zero-xxhash`)
-      — implemented but `cargo test -p tpt-zero-xxhash` fails 2/3 tests
-      against the reference vectors, needs debugging.
-- [ ] `tpt-zero-cobs`: COBS encode/decode, round-trip proptests + known
-      worked examples. (`crates/tpt-zero-cobs`) — implemented but
-      `cargo test -p tpt-zero-cobs` fails a proptest round-trip case, needs
-      debugging.
-- [ ] **Milestone:** every hash/checksum crate matches its algorithm's
+- [x] `tpt-zero-fnv`: FNV-1a (32/64-bit) with a `core::hash::Hasher` impl for
+      no_std hash maps, reference vectors. (`crates/tpt-zero-fnv`)
+- [x] `tpt-zero-siphash`: SipHash-1-3/2-4, reference vectors from the
+      original paper's test suite. (`crates/tpt-zero-siphash`)
+- [x] `tpt-zero-murmur`: MurmurHash3 (x86_32, x86_128), reference vectors.
+      (`crates/tpt-zero-murmur`)
+- [x] `tpt-zero-xxhash`: XXH32/XXH64, reference vectors (seed 0). (`crates/tpt-zero-xxhash`)
+- [x] `tpt-zero-cobs`: COBS encode/decode, round-trip proptests + known
+      worked examples. (`crates/tpt-zero-cobs`)
+- [x] **Milestone:** every hash/checksum crate matches its algorithm's
       published reference vectors exactly, not just internal round-trips.
-      Blocked: fnv, siphash, murmur, xxhash, cobs all have failing tests.
 
 ## Phase 3: Bit-level & probabilistic structures (3 crates)
 - [x] `tpt-zero-bitset`: fixed-size bit array (`BitSet<N>`), set/clear/test/
@@ -83,28 +70,26 @@
 - [x] `tpt-zero-uuid`: UUID v4 (via caller-supplied random bytes; no built-in
       entropy source) + parsing/formatting (hyphenated/braces/urn) for all
       versions. (`crates/tpt-zero-uuid`)
-- [ ] `tpt-zero-mac`: MAC address parsing (colon/hyphen/dot forms) and
-      formatting. (`crates/tpt-zero-mac`) — implemented but
-      `cargo test -p tpt-zero-mac` fails 4/5 tests, needs debugging.
-- [ ] `tpt-zero-ip`: IPv4/IPv6 parsing, formatting, and manipulation (pure
-      core, no `std::net`). (`crates/tpt-zero-ip`) — implemented but
-      `cargo test -p tpt-zero-ip` fails 2/7 tests, needs debugging.
-- [ ] **Milestone:** round-trip parse→format tests for every address/UUID
-      textual representation named above. Blocked: tpt-zero-mac, tpt-zero-ip
-      have failing tests.
+- [x] `tpt-zero-mac`: MAC address parsing (colon/hyphen/dot forms) and
+      formatting. (`crates/tpt-zero-mac`)
+- [x] `tpt-zero-ip`: IPv4/IPv6 parsing, formatting, and manipulation (pure
+      core, no `std::net`). (`crates/tpt-zero-ip`)
+- [x] **Milestone:** round-trip parse→format tests for every address/UUID
+      textual representation named above.
 
 ## Phase 5: crates.io release readiness
-- [ ] Per-crate `README.md`: one-liner, API summary, example, license
-      section (mirrors `tpt-eidos` crate READMEs). Only `tpt-zero-base64` has
-      one so far; the other 19 crates still need theirs written.
-- [ ] Root `README.md` crate table finalized with correct one-line
+- [x] Per-crate `README.md`: one-liner, API summary, example, license
+      section (mirrors `tpt-eidos` crate READMEs). All 20 crates now have one.
+- [x] Root `README.md` crate table finalized with correct one-line
       descriptions matching each `Cargo.toml` `description`.
-- [ ] `CHANGELOG.md`: promote `[Unreleased]` to `[0.1.0]` with a dated entry
+- [x] `CHANGELOG.md`: promote `[Unreleased]` to `[0.1.0]` with a dated entry
       once all 20 crates are implemented.
-- [ ] `cargo package --list -p <crate>` dry-run sanity check on every crate
-      (correct file set, no stray files).
-- [ ] Re-check crate name availability on crates.io for all 20 names
-      immediately before publishing (names were free as of workspace setup).
+- [x] `cargo package --list -p <crate>` dry-run sanity check on every crate
+      (correct file set, no stray files). `proptest-regressions/` excluded from
+      the `tpt-zero-cobs` and `tpt-zero-mac` packages via `exclude`.
+- [x] Re-check crate name availability on crates.io for all 20 names
+      immediately before publishing (all 20 names confirmed AVAILABLE / 404
+      via the crates.io API — re-verify again right before `cargo publish`).
 - [ ] **Manual, user-run step (not automated by an agent):** `cargo login`
       + `cargo publish -p <crate>` for each of the 20 crates, in an order
       that doesn't matter since there are no interdependencies.

@@ -9,6 +9,7 @@ readme = "README.md"
 description = "MAC address parsing and formatting, #![no_std]"
 keywords = ["mac-address", "networking", "no-std", "no-alloc"]
 categories = ["network-programming", "no-std", "no-std::no-alloc"]
+exclude = ["proptest-regressions"]
 
 [dependencies]
 
