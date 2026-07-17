@@ -7,15 +7,15 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
-authors = ["TPT Solutions <opensource@tptsolutions.co.nz>"]
 repository = "https://github.com/tpt-solutions/tpt-zero-bytes"
-homepage = "https://github.com/tpt-solutions/tpt-zero-bytes"
 readme = "README.md"
 
 [workspace.dependencies]
-# Intentionally empty: zero external production dependencies, by design.
-
-[workspace.dev-dependencies]
+# No production dependencies: this enforces zero external production
+# dependencies by design. The two entries below exist only so member crates
+# can reference them under their own [dev-dependencies] (Cargo has no
+# separate [workspace.dev-dependencies] table); they are never pulled in by
+# a crate's [dependencies] section and so never ship in a published crate.
 proptest = "1"
 criterion = "0.5"
 

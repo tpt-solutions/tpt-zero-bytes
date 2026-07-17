@@ -1,0 +1,16 @@
+[package]
+name = "tpt-zero-crc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "CRC8, CRC16, and CRC32 calculations for data integrity, #![no_std]"
+keywords = ["crc", "crc32", "checksum", "no-std"]
+categories = ["algorithms", "no-std", "no-std::no-alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

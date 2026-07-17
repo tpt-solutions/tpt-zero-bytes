@@ -1,0 +1,16 @@
+[package]
+name = "tpt-zero-bloom"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Fixed-size Bloom filter for probabilistic set membership, #![no_std]"
+keywords = ["bloom-filter", "probabilistic", "no-std", "no-alloc"]
+categories = ["data-structures", "algorithms", "no-std"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

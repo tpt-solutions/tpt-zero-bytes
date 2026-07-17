@@ -1,0 +1,16 @@
+[package]
+name = "tpt-zero-endian"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Zero-cost, const-evaluable byte-order (endianness) conversion, #![no_std]"
+keywords = ["endian", "byte-order", "no-std", "no-alloc"]
+categories = ["no-std", "no-std::no-alloc", "embedded"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

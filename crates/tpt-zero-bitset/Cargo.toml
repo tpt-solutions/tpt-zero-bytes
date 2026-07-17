@@ -1,0 +1,16 @@
+[package]
+name = "tpt-zero-bitset"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Fixed-size, highly optimized bit arrays for state tracking, #![no_std]"
+keywords = ["bitset", "bitarray", "bits", "no-std"]
+categories = ["data-structures", "no-std", "no-std::no-alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

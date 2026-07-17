@@ -1,0 +1,16 @@
+[package]
+name = "tpt-zero-uuid"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "UUID generation and parsing via pure math, #![no_std]"
+keywords = ["uuid", "guid", "no-std", "no-alloc"]
+categories = ["data-structures", "no-std", "no-std::no-alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

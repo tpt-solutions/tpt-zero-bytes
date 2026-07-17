@@ -1,0 +1,16 @@
+[package]
+name = "tpt-zero-murmur"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "MurmurHash3 for general non-cryptographic hashing, #![no_std]"
+keywords = ["murmurhash", "murmur3", "hash", "no-std"]
+categories = ["algorithms", "no-std", "no-std::no-alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

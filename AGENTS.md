@@ -17,16 +17,16 @@ working here.
 spec.txt                 design doc (the original 3-repo ecosystem spec)
 TODO.md                  phased roadmap (source of truth for tasks)
 crates/
-  zero-base64/  zero-hex/  zero-endian/  zero-varint/     encoding & raw bytes
-  zero-bytes/  zero-mem/  zero-compact/
-  zero-crc/  zero-checksum/  zero-fnv/  zero-siphash/     integrity & hashing
-  zero-murmur/  zero-xxhash/  zero-cobs/
-  zero-bitset/  zero-bitfield/  zero-bloom/                bit-level & probabilistic
-  zero-uuid/  zero-mac/  zero-ip/                          identifiers & network
+  tpt-zero-base64/  tpt-zero-hex/  tpt-zero-endian/  tpt-zero-varint/     encoding & raw bytes
+  tpt-zero-bytes/  tpt-zero-mem/  tpt-zero-compact/
+  tpt-zero-crc/  tpt-zero-checksum/  tpt-zero-fnv/  tpt-zero-siphash/     integrity & hashing
+  tpt-zero-murmur/  tpt-zero-xxhash/  tpt-zero-cobs/
+  tpt-zero-bitset/  tpt-zero-bitfield/  tpt-zero-bloom/                  bit-level & probabilistic
+  tpt-zero-uuid/  tpt-zero-mac/  tpt-zero-ip/                            identifiers & network
 ```
 
-Each crate directory drops only the `tpt-` prefix (`crates/zero-base64`); the
-crates.io package name keeps the full prefix (`tpt-zero-base64`).
+Each crate directory name matches its crates.io package name exactly
+(`crates/tpt-zero-base64` → `tpt-zero-base64`).
 
 ## Conventions
 

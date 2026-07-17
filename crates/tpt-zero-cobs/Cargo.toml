@@ -1,0 +1,16 @@
+[package]
+name = "tpt-zero-cobs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Consistent Overhead Byte Stuffing for reliable embedded serial comms, #![no_std]"
+keywords = ["cobs", "framing", "serial", "no-std"]
+categories = ["encoding", "no-std", "embedded"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true
