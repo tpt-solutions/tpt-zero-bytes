@@ -2,7 +2,7 @@
 
 **The foundational layer: pure `core`, zero allocation, maximum speed.**
 
-20 independent, `#![no_std]`, zero-heap-allocation, zero-external-dependency
+23 independent, `#![no_std]`, zero-heap-allocation, zero-external-dependency
 crates for byte-level encoding, integrity checking, hashing, bit manipulation,
 and simple identifier/network types — for bare-metal embedded systems,
 bootloaders, and strict WASM environments where `alloc` isn't available and
@@ -36,6 +36,9 @@ in this workspace depends on another.
 | [`tpt-zero-mac`](crates/tpt-zero-mac) | MAC address parsing and formatting |
 | [`tpt-zero-ip`](crates/tpt-zero-ip) | IPv4/IPv6 address parsing and manipulation, pure core |
 | [`tpt-zero-compact`](crates/tpt-zero-compact) | Compact integer encoding for network payloads (SCALE-style) |
+| [`tpt-zero-base85`](crates/tpt-zero-base85) | Z85 (ZeroMQ RFC 32) Base85 encoding/decoding into caller buffers |
+| [`tpt-zero-cidr`](crates/tpt-zero-cidr) | Pure-core IPv4/IPv6 CIDR and subnet arithmetic (no std::net) |
+| [`tpt-zero-checkdigit`](crates/tpt-zero-checkdigit) | Luhn, ISBN-10/13/EAN/UPC-A, ISO 7064 MOD 11-2/37-2 check digits |
 
 ## Design
 

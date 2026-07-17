@@ -1,8 +1,19 @@
 # tpt-zero-bitset
 
-Fixed-size bit array `BitSet<N>` backed entirely by stack-allocated,
-const-sized storage. `#![no_std]`, no heap allocation, no external
-dependencies. Part of the [`tpt-zero-bytes`](https://github.com/tpt-solutions/tpt-zero-bytes)
+A **stack-only, const-generic** fixed-size bit array `BitSet<N>` — `N` bits of
+storage held entirely in a compile-time-sized array, with **no heap
+allocation and no external dependencies**. Ideal for embedded state tracking,
+flag sets, and allocator-free WASM.
+
+**Why this over `bitvec` / `fixedbitset` / `bit-set`?** `bitvec` is powerful
+but large and leans on `alloc`; `fixedbitset` and `bit-set` are heap-backed
+(`Vec`) and need `std`/`alloc`. If you want a single-purpose, **zero-alloc,
+compile-time-sized** bitset that drops onto bare metal unchanged, this is it.
+If you need runtime-resizable bit vectors or `bitvec`'s rich views, prefer
+those crates.
+
+`#![no_std]`, `#![forbid(unsafe_code)]`. Part of the
+[`tpt-zero-bytes`](https://github.com/tpt-solutions/tpt-zero-bytes)
 foundational layer.
 
 ## API

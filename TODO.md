@@ -90,6 +90,54 @@
 - [x] Re-check crate name availability on crates.io for all 20 names
       immediately before publishing (all 20 names confirmed AVAILABLE / 404
       via the crates.io API — re-verify again right before `cargo publish`).
+## Phase 6: Publish strategy (decided)
+
+Only crates with a real public differentiator (strict `#![no_std]` + no-alloc
++ zero-dep + const-generic stack storage) are published for now. The remaining
+17 crates stay internal-only — they duplicate mature incumbents (base64, uuid,
+xxhash, fnv, crc, siphash, murmur, …) or are largely covered by `core` itself
+(endian, ip). They still build/test in the workspace and can be consumed
+internally via git/path; publish later only if a concrete need appears.
+
+- [ ] **Publish (public):** the 3 differentiated crates only —
+      - [ ] `tpt-zero-bloom` — stack-only, const-sized `Bloom<M, K>`; the
+            alloc-free niche `bloomfilter`/`fastbloom` don't fill.
+      - [ ] `tpt-zero-bitset` — stack-only, const-generic `BitSet<N>`;
+            lighter than `bitvec`, no-alloc unlike `fixedbitset`/`bit-set`.
+      - [ ] `tpt-zero-mem` — minimal secure zeroing with one documented
+            `unsafe`; no-dep alternative to `zeroize`.
+- [ ] **Keep internal (do NOT publish for now):** the other 17 crates
+      (base64, hex, endian, varint, bytes, compact, crc, checksum, fnv,
+      siphash, murmur, xxhash, cobs, bitfield, uuid, mac, ip).
+- [ ] Each Tier-1 README leads with the differentiator and an explicit
+      "vs the incumbent" note.
 - [ ] **Manual, user-run step (not automated by an agent):** `cargo login`
-      + `cargo publish -p <crate>` for each of the 20 crates, in an order
-      that doesn't matter since there are no interdependencies.
+      + `cargo publish -p <crate>` for `tpt-zero-bloom`, `tpt-zero-bitset`,
+      and `tpt-zero-mem` (order doesn't matter — no interdependencies).
+
+## Phase 7: New differentiated crates (research-identified gaps)
+
+Identified by auditing the current (mid-2026) no_std ecosystem for niches,
+within this repo's scope, where the mature incumbent is `std`- or
+`alloc`-locked with no clean `no_std` + zero-alloc + zero-dep alternative —
+the same test that justified publishing bloom/bitset/mem.
+
+- [x] `tpt-zero-base85`: Z85 (ZeroMQ RFC 32) encode/decode via lookup
+       tables into caller-supplied buffers, reference vectors from the Z85
+       spec. `base85`, `ascii85`, and `base85-simd` are all `String`/`Vec`
+       (std/alloc) APIs with no no_std or no-alloc mode. (`crates/tpt-zero-base85`)
+- [x] `tpt-zero-cidr`: pure-`core` IPv4/IPv6 CIDR and subnet arithmetic
+       (network/broadcast address, netmask, prefix containment), with its
+       own minimal address newtypes — no dependency on `tpt-zero-ip`, per
+       the no-cross-crate-deps rule. Reference vectors from RFC 5737 (IPv4
+       documentation ranges) and RFC 3849 (IPv6 documentation range).
+       `ipnet`, `cidr`, `cidr-utils`, and `ipnetwork` all build on
+       `std::net::IpAddr`. (`crates/tpt-zero-cidr`)
+- [x] `tpt-zero-checkdigit`: bundles Luhn, ISBN-10, ISBN-13/EAN-13/UPC-A,
+       and ISO/IEC 7064 MOD 11-2 / MOD 37-2 check-digit algorithms in one
+       zero-dep crate (existing `luhn`/`luhn3` are single-purpose), each
+       verified against its published reference test numbers. (`crates/tpt-zero-checkdigit`)
+- [x] **Milestone:** all 3 crates build clean, pass reference-vector tests
+       (not just round-trips), and cross-compile against
+       `thumbv6m-none-eabi` / `wasm32-unknown-unknown` like the rest of the
+       workspace.

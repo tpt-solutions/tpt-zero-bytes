@@ -1,0 +1,16 @@
+[package]
+name = "tpt-zero-checkdigit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Luhn, ISBN-10/13/EAN-13/UPC-A, and ISO/IEC 7064 MOD 11-2/MOD 37-2 check digits, #![no_std]"
+keywords = ["check-digit", "luhn", "isbn", "iso7064", "no-std"]
+categories = ["algorithms", "no-std", "no-std::no-alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

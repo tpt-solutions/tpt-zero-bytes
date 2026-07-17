@@ -1,7 +1,7 @@
 # AGENTS.md — tpt-zero-bytes
 
 tpt-zero-bytes is the foundational layer of the TPT "zero" crate ecosystem:
-20 independent, `#![no_std]`, zero-heap-allocation, zero-external-dependency
+23 independent, `#![no_std]`, zero-heap-allocation, zero-external-dependency
 crates for byte-level encoding, integrity checking, hashing, bit manipulation,
 and simple identifier/network types. Target audience is embedded engineers,
 kernel/bootloader developers, and strict-WASM developers who cannot use
@@ -23,6 +23,7 @@ crates/
   tpt-zero-murmur/  tpt-zero-xxhash/  tpt-zero-cobs/
   tpt-zero-bitset/  tpt-zero-bitfield/  tpt-zero-bloom/                  bit-level & probabilistic
   tpt-zero-uuid/  tpt-zero-mac/  tpt-zero-ip/                            identifiers & network
+  tpt-zero-base85/  tpt-zero-cidr/  tpt-zero-checkdigit/                 Phase 7: encoding/network/ID gaps
 ```
 
 Each crate directory name matches its crates.io package name exactly

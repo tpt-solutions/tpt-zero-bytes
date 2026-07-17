@@ -1,0 +1,16 @@
+[package]
+name = "tpt-zero-base85"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Z85 (ZeroMQ RFC 32) Base85 encoding/decoding into caller-supplied buffers, #![no_std], no alloc"
+keywords = ["base85", "z85", "encoding", "no-std", "no-alloc"]
+categories = ["encoding", "no-std", "no-std::no-alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

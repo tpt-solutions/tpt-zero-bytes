@@ -1,0 +1,16 @@
+[package]
+name = "tpt-zero-cidr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Pure-core IPv4/IPv6 CIDR and subnet arithmetic (no std::net), #![no_std]"
+keywords = ["cidr", "subnet", "ipv4", "ipv6", "no-std"]
+categories = ["network-programming", "no-std", "no-std::no-alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

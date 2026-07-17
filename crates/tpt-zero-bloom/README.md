@@ -1,10 +1,20 @@
 # tpt-zero-bloom
 
-Fixed-size Bloom filter `Bloom<M, K>` for probabilistic set membership, with
-`M` bits of storage and `K` hash probes. Hashing is fully self-contained (no
-dependency on `tpt-zero-fnv`/`tpt-zero-murmur`), and all storage is
-stack-allocated and const-sized. `#![no_std]`, no heap allocation, no external
-dependencies. Part of the [`tpt-zero-bytes`](https://github.com/tpt-solutions/tpt-zero-bytes)
+A **stack-only, const-sized** Bloom filter `Bloom<M, K>` (`M` bits of storage,
+`K` hash probes) for probabilistic set membership — with **no heap allocation,
+no external dependencies, and self-contained hashing**. The entire filter lives
+in a fixed-size array whose dimensions are compile-time const generics, so it
+works on bare-metal, in interrupt handlers, and in strict WASM where `alloc`
+isn't available.
+
+**Why this over `bloomfilter` / `bloom` / `fastbloom`?** Those are excellent
+but require `std` or `alloc` (their storage is a heap `Vec`/bitvec). If you
+need a Bloom filter with **zero allocation and a size fixed at compile time**,
+that gap is exactly what this crate fills. If you're on `std`/`alloc` and want
+runtime-sized filters or advanced tuning, prefer those crates instead.
+
+`#![no_std]`, `#![forbid(unsafe_code)]`. Part of the
+[`tpt-zero-bytes`](https://github.com/tpt-solutions/tpt-zero-bytes)
 foundational layer.
 
 ## API

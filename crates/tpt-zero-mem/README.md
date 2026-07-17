@@ -1,10 +1,19 @@
 # tpt-zero-mem
 
-Safe `no_std` memory utilities, including secure (non-elidable) zeroing.
-`#![no_std]`, no heap allocation, no external dependencies. This is the only
-crate in the workspace that contains a single, documented `unsafe` block: a
-volatile write plus a compiler fence used to guarantee that `zero` is not
-optimized away. Part of the
+Minimal, safe `no_std` memory utilities — including **secure (non-elidable)
+zeroing** for wiping sensitive data — with **no heap allocation and no
+external dependencies**. This is the only crate in the workspace that contains
+a single, documented `unsafe` block: a volatile write plus a compiler fence
+that guarantees `zero` is not optimized away.
+
+**Why this over `zeroize`?** `zeroize` is the well-established choice and does
+far more (traits, derives, drop-guards) — but it pulls in a proc-macro derive
+crate and a broader API surface. If all you need is a tiny, dependency-free
+"volatile-zero this buffer" primitive for an allocator-free target, this crate
+is deliberately smaller. For rich `Zeroize`/`ZeroizeOnDrop` ergonomics, prefer
+`zeroize`.
+
+`#![no_std]`. Part of the
 [`tpt-zero-bytes`](https://github.com/tpt-solutions/tpt-zero-bytes)
 foundational layer.
 

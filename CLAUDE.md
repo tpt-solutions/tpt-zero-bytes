@@ -3,7 +3,7 @@
 This file mirrors AGENTS.md for coding agents that read CLAUDE.md. See AGENTS.md
 for the authoritative workspace documentation.
 
-tpt-zero-bytes: 20 independent `#![no_std]`, zero-alloc, zero-external-dep
+tpt-zero-bytes: 23 independent `#![no_std]`, zero-alloc, zero-external-dep
 crates (encoding, checksums, hashing, bit manipulation, identifiers/network
 types) under `crates/`. No crate depends on another crate in this workspace.
 
