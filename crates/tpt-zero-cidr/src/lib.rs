@@ -4,7 +4,7 @@
 //! Pure-`core` IPv4/IPv6 CIDR and subnet arithmetic. No `std::net`, no
 //! heap, no external dependencies.
 //!
-//! Defines minimal address newtypes rather than depending on `tpt-zero-ip`,
+//! Defines minimal address newtypes rather than depending on `out-zero-ip`,
 //! per the workspace's no-cross-crate-deps rule. Reference vectors come from
 //! RFC 5737 (IPv4 documentation ranges) and RFC 3849 (IPv6 documentation
 //! range).

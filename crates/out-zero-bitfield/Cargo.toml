@@ -1,0 +1,16 @@
+[package]
+name = "out-zero-bitfield"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Compile-time or runtime safe bitfield accessors, #![no_std]"
+keywords = ["bitfield", "bits", "no-std", "no-alloc"]
+categories = ["data-structures", "no-std", "no-std::no-alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

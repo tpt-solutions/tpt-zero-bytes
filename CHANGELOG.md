@@ -15,6 +15,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `tpt-zero-checkdigit` (Luhn, ISBN-10/13, EAN/UPC-A, and ISO/IEC 7064
   MOD 11-2/37-2 check-digit algorithms).
 
+### Changed
+- Finalized the publish strategy and made the crate prefix itself the
+  signal: the 6 crates with a real no_std/no-alloc differentiator keep the
+  `tpt-zero-*` prefix and are the publish set (`tpt-zero-bloom`,
+  `tpt-zero-bitset`, `tpt-zero-mem`, `tpt-zero-base85`, `tpt-zero-cidr`,
+  `tpt-zero-checkdigit`). The other 17 crates, which duplicate mature
+  incumbents or are largely covered by `core` itself, were renamed from
+  `tpt-zero-*` to `out-zero-*` (directory, `Cargo.toml` package name, and
+  README) to make their internal-only, unpublished status visible at a
+  glance: `out-zero-base64`, `out-zero-hex`, `out-zero-endian`,
+  `out-zero-varint`, `out-zero-bytes`, `out-zero-compact`, `out-zero-crc`,
+  `out-zero-checksum`, `out-zero-fnv`, `out-zero-siphash`,
+  `out-zero-murmur`, `out-zero-xxhash`, `out-zero-cobs`,
+  `out-zero-bitfield`, `out-zero-uuid`, `out-zero-mac`, `out-zero-ip`.
+
 ## [0.1.0] - 2026-07-17
 
 ### Added

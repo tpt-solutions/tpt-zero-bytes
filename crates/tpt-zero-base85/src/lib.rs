@@ -5,7 +5,7 @@
 //! buffers. No heap allocation, no external dependencies.
 //!
 //! Z85 encodes groups of 4 input bytes into 5 output characters. The input
-//! length must therefore be a multiple of 4. Like `tpt-zero-base64`,
+//! length must therefore be a multiple of 4. Like `out-zero-base64`,
 //! [`encode`] and [`decode`] write into a caller-provided output buffer.
 
 /// The Z85 ASCII alphabet, in index order (RFC 32).

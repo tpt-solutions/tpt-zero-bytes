@@ -14,31 +14,44 @@ in this workspace depends on another.
 
 ## Crates
 
+The `tpt-zero-*` prefix marks the crates actually published to crates.io —
+each has a real differentiator no mature incumbent covers in `no_std` /
+no-alloc form. The `out-zero-*` prefix marks crates that stay
+workspace-internal only: they duplicate a mature incumbent (or are largely
+covered by `core` itself) and are not published.
+
+### Published (`tpt-zero-*`)
+
 | Crate | Purpose |
 | --- | --- |
-| [`tpt-zero-base64`](crates/tpt-zero-base64) | Standard and URL-safe Base64 encoding/decoding using lookup tables |
-| [`tpt-zero-hex`](crates/tpt-zero-hex) | Blazing-fast, zero-allocation hexadecimal encoding and decoding |
-| [`tpt-zero-endian`](crates/tpt-zero-endian) | Zero-cost, const-evaluable byte-order (endianness) conversion |
-| [`tpt-zero-varint`](crates/tpt-zero-varint) | Variable-length integer (LEB128) encoding for compact payloads |
-| [`tpt-zero-crc`](crates/tpt-zero-crc) | CRC8, CRC16, and CRC32 calculations for data integrity |
-| [`tpt-zero-checksum`](crates/tpt-zero-checksum) | Adler-32 and Fletcher checksums |
-| [`tpt-zero-fnv`](crates/tpt-zero-fnv) | FNV-1a hashing, optimized for no_std hash maps |
-| [`tpt-zero-siphash`](crates/tpt-zero-siphash) | SipHash-1-3 and SipHash-2-4 for HashDoS resistance |
-| [`tpt-zero-murmur`](crates/tpt-zero-murmur) | MurmurHash3 for general non-cryptographic hashing |
-| [`tpt-zero-xxhash`](crates/tpt-zero-xxhash) | Pure Rust XXH32/XXH64 implementation |
-| [`tpt-zero-cobs`](crates/tpt-zero-cobs) | Consistent Overhead Byte Stuffing for reliable embedded serial comms |
-| [`tpt-zero-bitset`](crates/tpt-zero-bitset) | Fixed-size, highly optimized bit arrays for state tracking |
-| [`tpt-zero-bitfield`](crates/tpt-zero-bitfield) | Compile-time or runtime safe bitfield accessors |
-| [`tpt-zero-bytes`](crates/tpt-zero-bytes) | Safe byte slice manipulation utilities (split, copy, compare, find) |
-| [`tpt-zero-mem`](crates/tpt-zero-mem) | Safe, no_std memory utilities including secure (non-elidable) zeroing |
-| [`tpt-zero-uuid`](crates/tpt-zero-uuid) | UUID generation and parsing via pure math |
 | [`tpt-zero-bloom`](crates/tpt-zero-bloom) | Fixed-size Bloom filter for probabilistic set membership |
-| [`tpt-zero-mac`](crates/tpt-zero-mac) | MAC address parsing and formatting |
-| [`tpt-zero-ip`](crates/tpt-zero-ip) | IPv4/IPv6 address parsing and manipulation, pure core |
-| [`tpt-zero-compact`](crates/tpt-zero-compact) | Compact integer encoding for network payloads (SCALE-style) |
+| [`tpt-zero-bitset`](crates/tpt-zero-bitset) | Fixed-size, highly optimized bit arrays for state tracking |
+| [`tpt-zero-mem`](crates/tpt-zero-mem) | Safe, no_std memory utilities including secure (non-elidable) zeroing |
 | [`tpt-zero-base85`](crates/tpt-zero-base85) | Z85 (ZeroMQ RFC 32) Base85 encoding/decoding into caller buffers |
 | [`tpt-zero-cidr`](crates/tpt-zero-cidr) | Pure-core IPv4/IPv6 CIDR and subnet arithmetic (no std::net) |
 | [`tpt-zero-checkdigit`](crates/tpt-zero-checkdigit) | Luhn, ISBN-10/13/EAN/UPC-A, ISO 7064 MOD 11-2/37-2 check digits |
+
+### Internal only (`out-zero-*`)
+
+| Crate | Purpose |
+| --- | --- |
+| [`out-zero-base64`](crates/out-zero-base64) | Standard and URL-safe Base64 encoding/decoding using lookup tables |
+| [`out-zero-hex`](crates/out-zero-hex) | Blazing-fast, zero-allocation hexadecimal encoding and decoding |
+| [`out-zero-endian`](crates/out-zero-endian) | Zero-cost, const-evaluable byte-order (endianness) conversion |
+| [`out-zero-varint`](crates/out-zero-varint) | Variable-length integer (LEB128) encoding for compact payloads |
+| [`out-zero-crc`](crates/out-zero-crc) | CRC8, CRC16, and CRC32 calculations for data integrity |
+| [`out-zero-checksum`](crates/out-zero-checksum) | Adler-32 and Fletcher checksums |
+| [`out-zero-fnv`](crates/out-zero-fnv) | FNV-1a hashing, optimized for no_std hash maps |
+| [`out-zero-siphash`](crates/out-zero-siphash) | SipHash-1-3 and SipHash-2-4 for HashDoS resistance |
+| [`out-zero-murmur`](crates/out-zero-murmur) | MurmurHash3 for general non-cryptographic hashing |
+| [`out-zero-xxhash`](crates/out-zero-xxhash) | Pure Rust XXH32/XXH64 implementation |
+| [`out-zero-cobs`](crates/out-zero-cobs) | Consistent Overhead Byte Stuffing for reliable embedded serial comms |
+| [`out-zero-bitfield`](crates/out-zero-bitfield) | Compile-time or runtime safe bitfield accessors |
+| [`out-zero-bytes`](crates/out-zero-bytes) | Safe byte slice manipulation utilities (split, copy, compare, find) |
+| [`out-zero-uuid`](crates/out-zero-uuid) | UUID generation and parsing via pure math |
+| [`out-zero-mac`](crates/out-zero-mac) | MAC address parsing and formatting |
+| [`out-zero-ip`](crates/out-zero-ip) | IPv4/IPv6 address parsing and manipulation, pure core |
+| [`out-zero-compact`](crates/out-zero-compact) | Compact integer encoding for network payloads (SCALE-style) |
 
 ## Design
 

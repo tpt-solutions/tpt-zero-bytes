@@ -9,7 +9,7 @@ Part of the
 foundational layer.
 
 It defines its own minimal address newtypes (`Ipv4` / `Ipv6`) rather than
-depending on `tpt-zero-ip`, per the workspace's no-cross-crate-deps rule.
+depending on `out-zero-ip`, per the workspace's no-cross-crate-deps rule.
 
 ## API
 

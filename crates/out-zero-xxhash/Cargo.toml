@@ -1,0 +1,16 @@
+[package]
+name = "out-zero-xxhash"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Pure Rust XXH32/XXH64 implementation, #![no_std]"
+keywords = ["xxhash", "xxh32", "xxh64", "no-std"]
+categories = ["algorithms", "no-std", "no-std::no-alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

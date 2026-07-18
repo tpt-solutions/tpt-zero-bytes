@@ -17,17 +17,23 @@ working here.
 spec.txt                 design doc (the original 3-repo ecosystem spec)
 TODO.md                  phased roadmap (source of truth for tasks)
 crates/
-  tpt-zero-base64/  tpt-zero-hex/  tpt-zero-endian/  tpt-zero-varint/     encoding & raw bytes
-  tpt-zero-bytes/  tpt-zero-mem/  tpt-zero-compact/
-  tpt-zero-crc/  tpt-zero-checksum/  tpt-zero-fnv/  tpt-zero-siphash/     integrity & hashing
-  tpt-zero-murmur/  tpt-zero-xxhash/  tpt-zero-cobs/
-  tpt-zero-bitset/  tpt-zero-bitfield/  tpt-zero-bloom/                  bit-level & probabilistic
-  tpt-zero-uuid/  tpt-zero-mac/  tpt-zero-ip/                            identifiers & network
+  out-zero-base64/  out-zero-hex/  out-zero-endian/  out-zero-varint/     encoding & raw bytes
+  out-zero-bytes/  tpt-zero-mem/  out-zero-compact/
+  out-zero-crc/  out-zero-checksum/  out-zero-fnv/  out-zero-siphash/     integrity & hashing
+  out-zero-murmur/  out-zero-xxhash/  out-zero-cobs/
+  tpt-zero-bitset/  out-zero-bitfield/  tpt-zero-bloom/                  bit-level & probabilistic
+  out-zero-uuid/  out-zero-mac/  out-zero-ip/                            identifiers & network
   tpt-zero-base85/  tpt-zero-cidr/  tpt-zero-checkdigit/                 Phase 7: encoding/network/ID gaps
 ```
 
 Each crate directory name matches its crates.io package name exactly
-(`crates/tpt-zero-base64` → `tpt-zero-base64`).
+(`crates/tpt-zero-bloom` → `tpt-zero-bloom`). The prefix itself is the
+publish signal: **`tpt-zero-*`** (6 crates: `bloom`, `bitset`, `mem`,
+`base85`, `cidr`, `checkdigit`) are the ones actually published to
+crates.io — each has a real no_std/no-alloc differentiator. **`out-zero-*`**
+(the other 17) are workspace-internal only and never published — they
+duplicate a mature incumbent or are largely covered by `core` itself. See
+`TODO.md` Phase 6 for the full rationale per crate.
 
 ## Conventions
 

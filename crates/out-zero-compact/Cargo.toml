@@ -1,0 +1,16 @@
+[package]
+name = "out-zero-compact"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Compact integer encoding for network payloads (SCALE-style), #![no_std]"
+keywords = ["compact", "encoding", "varint", "no-std"]
+categories = ["encoding", "no-std", "no-std::no-alloc"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

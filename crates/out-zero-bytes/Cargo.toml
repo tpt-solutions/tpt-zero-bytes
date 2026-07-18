@@ -1,0 +1,16 @@
+[package]
+name = "out-zero-bytes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Safe byte slice manipulation utilities (split, copy, compare, find), #![no_std]"
+keywords = ["bytes", "slice", "no-std", "no-alloc"]
+categories = ["no-std", "no-std::no-alloc", "data-structures"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true
