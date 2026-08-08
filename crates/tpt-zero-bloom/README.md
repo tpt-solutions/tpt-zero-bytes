@@ -1,5 +1,10 @@
 # tpt-zero-bloom
 
+[![crates.io](https://img.shields.io/crates/v/tpt-zero-bloom.svg)](https://crates.io/crates/tpt-zero-bloom)
+[![docs.rs](https://docs.rs/tpt-zero-bloom/badge.svg)](https://docs.rs/tpt-zero-bloom)
+[![CI](https://github.com/tpt-solutions/tpt-zero-bytes/actions/workflows/ci.yml/badge.svg)](https://github.com/tpt-solutions/tpt-zero-bytes/actions/workflows/ci.yml)
+[![License](https://img.shields.io/crates/l/tpt-zero-bloom.svg)](LICENSE-MIT)
+
 A **stack-only, const-sized** Bloom filter `Bloom<M, K>` (`M` bits of storage,
 `K` hash probes) for probabilistic set membership — with **no heap allocation,
 no external dependencies, and self-contained hashing**. The entire filter lives

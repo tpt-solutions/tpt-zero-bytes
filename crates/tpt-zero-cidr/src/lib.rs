@@ -175,6 +175,15 @@ impl Ipv4Cidr {
     }
 
     /// Whether `addr` falls within this block.
+    ///
+    /// ```
+    /// use tpt_zero_cidr::{Ipv4, Ipv4Cidr};
+    ///
+    /// let cidr = Ipv4Cidr::parse(b"192.0.2.0/24").unwrap();
+    /// assert_eq!(cidr.network(), Ipv4::new(192, 0, 2, 0));
+    /// assert!(cidr.contains(Ipv4::new(192, 0, 2, 130)));
+    /// assert!(!cidr.contains(Ipv4::new(192, 0, 3, 1)));
+    /// ```
     pub fn contains(&self, addr: Ipv4) -> bool {
         let mask = self.netmask_u32();
         (self.addr.to_u32() & mask) == (addr.to_u32() & mask)

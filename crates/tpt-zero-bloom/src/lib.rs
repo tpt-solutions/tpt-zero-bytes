@@ -5,9 +5,11 @@
 //!
 //! Two independent hash functions are derived from a single FNV-style mix so
 //! the crate has no dependency on `zero-fnv` or `zero-murmur`. Storage is a
-//! stack-allocated bit array. No heap, no external dependencies.
+//! stack-allocated bit array of `M` bytes (`M * 8` bits). No heap, no external
+//! dependencies.
 
-/// A Bloom filter over `M` bits using `K` hash functions.
+/// A Bloom filter over `M * 8` bits (a `M`-byte buffer) using `K` hash
+/// functions.
 #[derive(Clone, Copy)]
 pub struct Bloom<const M: usize, const K: usize> {
     bits: [u8; M],
@@ -38,7 +40,22 @@ impl<const M: usize, const K: usize> Bloom<M, K> {
     }
 
     /// Insert `item` into the filter.
+    ///
+    /// ```
+    /// use tpt_zero_bloom::Bloom;
+    ///
+    /// let mut filter = Bloom::<1024, 4>::new();
+    /// filter.insert(b"apple");
+    /// filter.insert(b"banana");
+    /// assert!(filter.contains(b"apple"));
+    /// assert!(filter.contains(b"banana"));
+    /// // An item that was never inserted is usually reported absent.
+    /// let _ = filter.contains(b"cherry");
+    /// ```
     pub fn insert(&mut self, item: &[u8]) {
+        if Self::BITS == 0 {
+            return;
+        }
         let h = mix(item);
         let (a, mut b) = Self::split(h);
         for _ in 0..K {
@@ -51,6 +68,9 @@ impl<const M: usize, const K: usize> Bloom<M, K> {
     /// Returns `true` if `item` may be in the filter (false positives
     /// possible), or `false` if it is definitely absent.
     pub fn contains(&self, item: &[u8]) -> bool {
+        if Self::BITS == 0 {
+            return false;
+        }
         let h = mix(item);
         let (a, mut b) = Self::split(h);
         for _ in 0..K {
@@ -123,6 +143,13 @@ mod tests {
         assert!(bf.contains(b"x"));
         bf.clear();
         assert!(!bf.contains(b"x"));
+    }
+
+    #[test]
+    fn zero_capacity_does_not_panic() {
+        let mut bf: Bloom<0, 3> = Bloom::new();
+        bf.insert(b"anything");
+        assert!(!bf.contains(b"anything"));
     }
 
     proptest::proptest! {

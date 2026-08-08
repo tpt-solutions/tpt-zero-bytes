@@ -79,6 +79,13 @@ pub fn crc16(data: &[u8]) -> u16 {
 
 /// Compute CRC-32/ISO-HDLC (PKZIP): poly 0x04C11DB7, init 0xFFFFFFFF,
 /// reflected input/output, final XOR 0xFFFFFFFF.
+///
+/// ```
+/// use out_zero_crc::crc32;
+///
+/// assert_eq!(crc32(b"123456789"), 0xCBF4_3926);
+/// assert_eq!(crc32(b""), 0x0000_0000);
+/// ```
 pub fn crc32(data: &[u8]) -> u32 {
     let mut crc: u32 = 0xFFFFFFFF;
     for &b in data {

@@ -41,6 +41,13 @@ impl Mac {
     /// Separated form is six 2-hex-digit octets joined by `:`, `-`, or `.`
     /// (`01:23:45:67:89:ab`, `01-23-45-67-89-ab`, `01.23.45.67.89.ab`). Grouped
     /// dot form is three 4-hex-digit groups separated by `.` (`0123.4567.89ab`).
+    ///
+    /// ```
+    /// use out_zero_mac::Mac;
+    ///
+    /// let mac = Mac::parse(b"01:23:45:67:89:ab").unwrap();
+    /// assert_eq!(mac.octets(), [0x01, 0x23, 0x45, 0x67, 0x89, 0xAB]);
+    /// ```
     pub fn parse(input: &[u8]) -> Result<Self, Error> {
         if input.len() == 17 {
             return Self::parse_colon_hyphen(input);

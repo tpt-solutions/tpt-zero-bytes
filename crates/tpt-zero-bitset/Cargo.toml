@@ -6,7 +6,7 @@ license.workspace = true
 rust-version.workspace = true
 repository.workspace = true
 readme = "README.md"
-description = "Fixed-size, highly optimized bit arrays for state tracking, #![no_std]"
+description = "Fixed-size, const-generic bit array; zero-dep #![no_std] alternative to heap-backed bitvec/fixedbitset"
 keywords = ["bitset", "bitarray", "bits", "no-std"]
 categories = ["data-structures", "no-std", "no-std::no-alloc"]
 
@@ -14,3 +14,4 @@ categories = ["data-structures", "no-std", "no-std::no-alloc"]
 
 [dev-dependencies]
 proptest.workspace = true
+criterion.workspace = true

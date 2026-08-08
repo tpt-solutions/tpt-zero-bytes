@@ -35,6 +35,14 @@ pub const fn decoded_len(encoded_len: usize) -> usize {
 ///
 /// The result is `N + 1` bytes: the stuffed message followed by a zero
 /// delimiter. Returns the encoded slice including the delimiter.
+///
+/// ```
+/// use out_zero_cobs::encode;
+///
+/// let mut buf = [0u8; 5];
+/// let encoded = encode(b"\x01\x02\x03", &mut buf).unwrap();
+/// assert_eq!(encoded, &[0x04, 0x01, 0x02, 0x03, 0x00]);
+/// ```
 pub fn encode<'a>(input: &[u8], output: &'a mut [u8]) -> Result<&'a [u8], Error> {
     let needed = encoded_len(input.len());
     if output.len() < needed {

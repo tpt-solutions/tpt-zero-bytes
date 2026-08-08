@@ -10,12 +10,20 @@
 
 /// Declarative macro generating a bitfield newtype.
 ///
-/// ```ignore
+/// ```
+/// use out_zero_bitfield::bitfield;
+///
 /// bitfield! {
 ///     pub struct Flags(u16);
 ///     pub u8, enabled, enabled_set : 0..=3;
 ///     pub bool, flag, flag_set : 4..=4;
 /// }
+///
+/// let mut f = Flags::new();
+/// f.enabled_set(0xA);
+/// assert_eq!(f.enabled(), 0xA);
+/// f.flag_set(true);
+/// assert!(f.flag());
 /// ```
 ///
 /// Each field names the getter `ident`, the setter `ident`, and an inclusive

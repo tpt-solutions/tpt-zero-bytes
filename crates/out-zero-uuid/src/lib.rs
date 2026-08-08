@@ -53,6 +53,13 @@ impl Uuid {
     }
 
     /// Parse a UUID from its hyphenated, brace, or URN representation.
+    ///
+    /// ```
+    /// use out_zero_uuid::Uuid;
+    ///
+    /// let u = Uuid::parse(b"123e4567-e89b-12d3-a456-426614174000").unwrap();
+    /// assert_eq!(u.version(), 1);
+    /// ```
     pub fn parse(input: &[u8]) -> Result<Self, Error> {
         let mut s = input;
         if s.len() >= 9 && ascii_ieq(&s[..9], b"urn:uuid:") {

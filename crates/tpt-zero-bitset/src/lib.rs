@@ -6,10 +6,14 @@
 //! `BitSet<N>` stores `N` bits using the minimum number of `u32` words.
 //! No heap, no external dependencies, no crate interdependencies.
 
-/// A fixed-size set of `N` bits backed by stack-allocated `u32` words.
+/// A fixed-size set of `N` bits backed by stack-allocated storage.
 ///
-/// `N` is the number of addressable bits; storage uses one `u32` word per
-/// bit (simple, dependency-free, const-generic-friendly on stable toolchains).
+/// `N` is the number of addressable bits; storage holds one `u32` word per
+/// bit, so `BitSet<N>` occupies `N * 4` bytes. This keeps the type
+/// `const`-generic-friendly on stable toolchains with zero external
+/// dependencies and no heap. For a bit-packed (smaller) set, see `bitvec` or
+/// `fixedbitset`; `tpt-zero-bitset` is chosen when a dependency-free,
+/// `no_std` leaf crate is the priority.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub struct BitSet<const N: usize> {
     words: [u32; N],
@@ -28,6 +32,17 @@ impl<const N: usize> BitSet<N> {
     }
 
     /// Set bit `bit` (panics if `bit >= N`).
+    ///
+    /// ```
+    /// use tpt_zero_bitset::BitSet;
+    ///
+    /// let mut bits = BitSet::<128>::new();
+    /// bits.set(3);
+    /// bits.set(64);
+    /// assert!(bits.test(3));
+    /// assert!(bits.test(64));
+    /// assert_eq!(bits.count(), 2);
+    /// ```
     pub fn set(&mut self, bit: usize) {
         assert!(bit < N, "bit index out of range");
         let (w, m) = Self::word_and_mask(bit);

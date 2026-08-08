@@ -75,6 +75,14 @@ pub const fn decoded_len(input_len: usize) -> usize {
 /// Encode `input` into `output` using `alphabet`, with `=` padding.
 ///
 /// Returns the encoded text as a `&str` (Base64 output is always ASCII).
+///
+/// ```
+/// use out_zero_base64::{encode, Alphabet};
+///
+/// let mut buf = [0u8; 8];
+/// let encoded = encode(b"foobar", Alphabet::Standard, &mut buf).unwrap();
+/// assert_eq!(encoded, "Zm9vYmFy");
+/// ```
 pub fn encode<'a>(
     input: &[u8],
     alphabet: Alphabet,

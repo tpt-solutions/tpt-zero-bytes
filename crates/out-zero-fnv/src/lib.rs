@@ -23,6 +23,13 @@ pub fn fnv1a_32(data: &[u8]) -> u32 {
 }
 
 /// Compute the 64-bit FNV-1a hash of `data`.
+///
+/// ```
+/// use out_zero_fnv::fnv1a_64;
+///
+/// assert_eq!(fnv1a_64(b""), 0xCBF2_9CE4_8422_2325);
+/// assert_eq!(fnv1a_64(b"foobar"), 0x8594_4171_F739_67E8);
+/// ```
 pub fn fnv1a_64(data: &[u8]) -> u64 {
     let mut hash = OFFSET_64;
     for &b in data {

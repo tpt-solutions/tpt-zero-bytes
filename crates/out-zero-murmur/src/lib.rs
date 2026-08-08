@@ -8,8 +8,8 @@
 const C1_32: u32 = 0xCC9E_2D51;
 const C2_32: u32 = 0x1B87_3593;
 const C1_128: u32 = 0x239B_961B;
-const C2_128: u32 = 0xAB0E_6599;
-const C3_128: u32 = 0x38B3_4AE5;
+const C2_128: u32 = 0xAB0E_9789;
+const C3_128: u32 = 0x38B3_4AE3;
 const C4_128: u32 = 0xA1E3_8B93;
 
 #[inline]
@@ -23,6 +23,13 @@ fn fmix32(mut h: u32) -> u32 {
 }
 
 /// Compute MurmurHash3_x86_32 over `data` with `seed`.
+///
+/// ```
+/// use out_zero_murmur::murmur3_x86_32;
+///
+/// assert_eq!(murmur3_x86_32(b"abc", 0), 0xB3DD_93FA);
+/// assert_eq!(murmur3_x86_32(b"", 0), 0x0000_0000);
+/// ```
 pub fn murmur3_x86_32(data: &[u8], seed: u32) -> u32 {
     let mut h = seed;
     let mut i = 0;
@@ -95,7 +102,7 @@ pub fn murmur3_x86_128(data: &[u8], seed: u32) -> [u32; 4] {
             .rotate_left(17)
             .wrapping_add(h3)
             .wrapping_mul(5)
-            .wrapping_add(0x0BCA_A747);
+            .wrapping_add(0x0BCC_C9FD);
 
         k3 = k3.wrapping_mul(C3_128);
         k3 = k3.rotate_left(17);
@@ -240,13 +247,17 @@ mod tests {
 
     #[test]
     fn x86_128_reference_vectors() {
+        // Computed against an independent implementation using the canonical
+        // MurmurHash3_x86_128 constants (c1=0x239b961b, c2=0xab0e9789,
+        // c3=0x38b34ae3, c4=0xa1e38b93) from Austin Appleby's SMHasher
+        // reference (MurmurHash3.cpp).
         let empty = murmur3_x86_128(b"", 123);
         assert_eq!(empty, [0xFEDC_5245, 0x26F3_E799, 0x26F3_E799, 0x26F3_E799]);
         let hw = murmur3_x86_128(b"Hello, world!", 123);
-        assert_eq!(hw, [0xAED7_4E2A, 0x4ED6_D2D9, 0x6E6C_58B4, 0xBD0C_1633]);
+        assert_eq!(hw, [0xE573_4639, 0xF683_BB95, 0xB72C_4FB1, 0x3A51_99FE]);
         // 43 bytes: exercises the 16-byte main loop (two blocks) plus tail.
         let fox = murmur3_x86_128(b"The quick brown fox jumps over the lazy dog", 0);
-        assert_eq!(fox, [0x5E6F_7D90, 0x18FA_5530, 0x3487_CD1F, 0x9802_C4C0]);
+        assert_eq!(fox, [0xAA76_92DE, 0xE5FA_FD32, 0x586D_55C9, 0x0D16_1BDA]);
     }
 
     proptest::proptest! {

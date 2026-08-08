@@ -1,5 +1,10 @@
 # tpt-zero-bitset
 
+[![crates.io](https://img.shields.io/crates/v/tpt-zero-bitset.svg)](https://crates.io/crates/tpt-zero-bitset)
+[![docs.rs](https://docs.rs/tpt-zero-bitset/badge.svg)](https://docs.rs/tpt-zero-bitset)
+[![CI](https://github.com/tpt-solutions/tpt-zero-bytes/actions/workflows/ci.yml/badge.svg)](https://github.com/tpt-solutions/tpt-zero-bytes/actions/workflows/ci.yml)
+[![License](https://img.shields.io/crates/l/tpt-zero-bitset.svg)](LICENSE-MIT)
+
 A **stack-only, const-generic** fixed-size bit array `BitSet<N>` — `N` bits of
 storage held entirely in a compile-time-sized array, with **no heap
 allocation and no external dependencies**. Ideal for embedded state tracking,
@@ -8,9 +13,11 @@ flag sets, and allocator-free WASM.
 **Why this over `bitvec` / `fixedbitset` / `bit-set`?** `bitvec` is powerful
 but large and leans on `alloc`; `fixedbitset` and `bit-set` are heap-backed
 (`Vec`) and need `std`/`alloc`. If you want a single-purpose, **zero-alloc,
-compile-time-sized** bitset that drops onto bare metal unchanged, this is it.
-If you need runtime-resizable bit vectors or `bitvec`'s rich views, prefer
-those crates.
+compile-time-sized** bitset that drops onto bare metal unchanged and pulls in
+no other crates, this is it. If you need a bit-*packed* (smaller) set or
+runtime-resizable bit vectors, prefer `bitvec` / `fixedbitset`. Note:
+`BitSet<N>` stores one `u32` per bit (`N * 4` bytes) to stay `const`-generic on
+stable Rust without the `generic_const_exprs` nightly feature.
 
 `#![no_std]`, `#![forbid(unsafe_code)]`. Part of the
 [`tpt-zero-bytes`](https://github.com/tpt-solutions/tpt-zero-bytes)

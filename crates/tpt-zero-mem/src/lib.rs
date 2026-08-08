@@ -20,8 +20,28 @@ pub fn copy(src: &[u8], dst: &mut [u8]) -> usize {
 }
 
 /// Compare two slices for bitwise equality.
+///
+/// Note: this short-circuits on the first differing byte, so it is **not**
+/// constant-time and must not be used to compare secrets. Use [`ct_eq`] for
+/// that.
 pub fn cmp(a: &[u8], b: &[u8]) -> bool {
     a == b
+}
+
+/// Compare two slices in constant time.
+///
+/// Returns `true` iff the slices have equal length and equal contents. The
+/// comparison never branches on secret data, so it is safe to use on keys,
+/// MACs, or passwords.
+pub fn ct_eq(a: &[u8], b: &[u8]) -> bool {
+    if a.len() != b.len() {
+        return false;
+    }
+    let mut diff = 0u8;
+    for (x, y) in a.iter().zip(b.iter()) {
+        diff |= x ^ y;
+    }
+    core::hint::black_box(diff) == 0
 }
 
 /// Securely zero `buf`, preventing the compiler from optimizing the write
@@ -30,6 +50,14 @@ pub fn cmp(a: &[u8], b: &[u8]) -> bool {
 /// This uses a volatile write through a `*mut u8` together with a
 /// `compiler_fence(SeqCst)` on both sides so the store is not reordered or
 /// elided. It is the single permitted `unsafe` block in the workspace.
+///
+/// ```
+/// use tpt_zero_mem::zero;
+///
+/// let mut secret = [0xAAu8; 4];
+/// zero(&mut secret);
+/// assert_eq!(secret, [0; 4]);
+/// ```
 pub fn zero(buf: &mut [u8]) {
     if buf.is_empty() {
         return;
@@ -77,6 +105,15 @@ mod tests {
     fn zero_empty_is_noop() {
         let mut empty: [u8; 0] = [];
         zero(&mut empty);
+    }
+
+    #[test]
+    fn ct_eq_behaves_like_equality() {
+        assert!(ct_eq(b"secret", b"secret"));
+        assert!(!ct_eq(b"secret", b"Secret"));
+        assert!(!ct_eq(b"secret", b"secrets"));
+        assert!(!ct_eq(b"", b"x"));
+        assert!(ct_eq(b"", b""));
     }
 
     proptest::proptest! {

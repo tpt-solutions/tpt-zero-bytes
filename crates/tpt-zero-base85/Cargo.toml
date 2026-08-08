@@ -14,3 +14,4 @@ categories = ["encoding", "no-std", "no-std::no-alloc"]
 
 [dev-dependencies]
 proptest.workspace = true
+criterion.workspace = true

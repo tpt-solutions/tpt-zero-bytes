@@ -1,5 +1,10 @@
 # tpt-zero-mem
 
+[![crates.io](https://img.shields.io/crates/v/tpt-zero-mem.svg)](https://crates.io/crates/tpt-zero-mem)
+[![docs.rs](https://docs.rs/tpt-zero-mem/badge.svg)](https://docs.rs/tpt-zero-mem)
+[![CI](https://github.com/tpt-solutions/tpt-zero-bytes/actions/workflows/ci.yml/badge.svg)](https://github.com/tpt-solutions/tpt-zero-bytes/actions/workflows/ci.yml)
+[![License](https://img.shields.io/crates/l/tpt-zero-mem.svg)](LICENSE-MIT)
+
 Minimal, safe `no_std` memory utilities — including **secure (non-elidable)
 zeroing** for wiping sensitive data — with **no heap allocation and no
 external dependencies**. This is the only crate in the workspace that contains

@@ -14,3 +14,4 @@ categories = ["data-structures", "algorithms", "no-std"]
 
 [dev-dependencies]
 proptest.workspace = true
+criterion.workspace = true

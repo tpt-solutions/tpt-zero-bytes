@@ -50,3 +50,43 @@ jobs:
         uses: taiki-e/install-action@cargo-llvm-cov
       - name: Coverage
         run: cargo llvm-cov --workspace --fail-under-lines 75
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install 1.85.0 toolchain
+        uses: dtolnay/rust-toolchain@1.85.0
+      - name: Build (MSRV)
+        run: cargo build --workspace --all-targets
+      - name: Test (MSRV)
+        run: cargo test --workspace
+
+  semver-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Install cargo-semver-checks
+        uses: taiki-e/install-action@cargo-semver-checks
+      - name: Check published crates for semver breaks
+        # Uses `continue-on-error` until each crate has a published 0.1.0
+        # baseline on crates.io to diff against; afterwards this becomes a
+        # hard gate catching accidental breaking API changes.
+        continue-on-error: true
+        run: |
+          for c in tpt-zero-bloom tpt-zero-bitset tpt-zero-mem tpt-zero-base85 tpt-zero-cidr tpt-zero-checkdigit; do
+            cargo semver-checks check-release --package "$c"
+          done
+
+  benches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Build benches
+        run: cargo bench --no-run
+      - name: Smoke-run benches
+        run: cargo bench -p tpt-zero-bloom -p tpt-zero-bitset -p tpt-zero-base85 -p tpt-zero-checkdigit -- --warm-up-time 0.5 --measurement-time 1 --sample-size 10

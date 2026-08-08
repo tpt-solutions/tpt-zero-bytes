@@ -6,6 +6,13 @@
 //! Every function is `const`, so conversions can run in a `const` context
 //! with no heap and no external dependencies. Functions are grouped per
 //! integer width in their own module (e.g. [`u32`]).
+//!
+//! ```
+//! use out_zero_endian::u32;
+//!
+//! assert_eq!(u32::to_be(0x0102_0304), [1, 2, 3, 4]);
+//! assert_eq!(u32::from_be([1, 2, 3, 4]), 0x0102_0304);
+//! ```
 
 macro_rules! impl_endian {
     ($u:ty, $n:literal, $modname:ident) => {

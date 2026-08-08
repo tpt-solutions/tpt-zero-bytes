@@ -50,6 +50,14 @@ pub fn luhn_compute_check_digit(data: &[u8]) -> Result<u8, Error> {
 /// Validate a complete Luhn number (including its check digit).
 ///
 /// Reference: `luhn_validate(b"79927398713")` is `true`.
+///
+/// ```
+/// use tpt_zero_checkdigit::{gtin_compute_check_digit, isbn10_validate, luhn_validate};
+///
+/// assert!(luhn_validate(b"79927398713").unwrap());
+/// assert!(isbn10_validate(b"0306406152").unwrap());
+/// assert_eq!(gtin_compute_check_digit(b"978030640615").unwrap(), b'7');
+/// ```
 pub fn luhn_validate(full: &[u8]) -> Result<bool, Error> {
     if full.is_empty() {
         return Err(Error::InvalidLength);

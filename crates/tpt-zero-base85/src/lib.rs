@@ -40,16 +40,18 @@ pub enum Error {
 
 /// Number of bytes `encode` writes for an input of `input_len` bytes.
 ///
-/// Z85 produces 5 characters per 4 input bytes. Panics if `input_len` is
-/// not a multiple of 4.
+/// Z85 produces 5 characters per 4 input bytes, so this is
+/// `input_len / 4 * 5` (the integer division floors; `encode` itself
+/// rejects inputs whose length is not a multiple of 4).
 pub const fn encoded_len(input_len: usize) -> usize {
     input_len / 4 * 5
 }
 
 /// Number of bytes `decode` writes for an input of `input_len` Z85 chars.
 ///
-/// Z85 produces 4 bytes per 5 input chars. Panics if `input_len` is not a
-/// multiple of 5.
+/// Z85 produces 4 bytes per 5 input chars, so this is
+/// `input_len / 5 * 4` (the integer division floors; `decode` itself
+/// rejects inputs whose length is not a multiple of 5).
 pub const fn decoded_len(input_len: usize) -> usize {
     input_len / 5 * 4
 }
@@ -57,6 +59,17 @@ pub const fn decoded_len(input_len: usize) -> usize {
 /// Encode `input` (length a multiple of 4) into `output` as Z85 text.
 ///
 /// Returns the encoded text as a `&str` (Z85 output is always ASCII).
+///
+/// ```
+/// use tpt_zero_base85::{decode, encode};
+///
+/// let input = [0x86u8, 0x4F, 0xD2, 0x6F, 0xB5, 0x59, 0xF7, 0x5B];
+/// let mut buf = [0u8; 10];
+/// let encoded = encode(&input, &mut buf).unwrap();
+/// assert_eq!(encoded, "HelloWorld");
+/// let mut out = [0u8; 8];
+/// assert_eq!(decode(encoded.as_bytes(), &mut out).unwrap(), &input[..]);
+/// ```
 pub fn encode<'a>(input: &[u8], output: &'a mut [u8]) -> Result<&'a str, Error> {
     if input.len() % 4 != 0 {
         return Err(Error::InvalidLength);

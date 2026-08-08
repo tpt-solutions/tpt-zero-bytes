@@ -8,7 +8,14 @@
 
 /// Compute Adler-32 (modulo 65521).
 ///
-/// Reference: the empty input is `1`, and `"Wikipedia"` is `0x11E6_03DC`.
+/// Reference: the empty input is `1`, and `"Wikipedia"` is `0x11E6_0398`.
+///
+/// ```
+/// use out_zero_checksum::adler32;
+///
+/// assert_eq!(adler32(b""), 1);
+/// assert_eq!(adler32(b"Wikipedia"), 0x11E6_0398);
+/// ```
 pub fn adler32(data: &[u8]) -> u32 {
     const MOD: u32 = 65521;
     let mut a: u32 = 1;
@@ -22,7 +29,13 @@ pub fn adler32(data: &[u8]) -> u32 {
 
 /// Compute Fletcher-16 (modulo 255, two 8-bit sums).
 ///
-/// Reference: `"abcde"` is `0x3E8F` (s1 = 0x8E, s2 = 0x3E).
+/// Reference: `"abcde"` is `0xC8F0` (s1 = 0x8E, s2 = 0x3E).
+///
+/// ```
+/// use out_zero_checksum::fletcher16;
+///
+/// assert_eq!(fletcher16(b"abcde"), 0xC8F0);
+/// ```
 pub fn fletcher16(data: &[u8]) -> u16 {
     let mut s1: u16 = 0;
     let mut s2: u16 = 0;
@@ -36,7 +49,14 @@ pub fn fletcher16(data: &[u8]) -> u16 {
 /// Compute Fletcher-32 (modulo 65535, two 16-bit sums).
 ///
 /// Reference: the 8-byte input `0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08` is
-/// `0x810A_9BDE`.
+/// `0x1E28_1014`.
+///
+/// ```
+/// use out_zero_checksum::fletcher32;
+///
+/// let input = [0x01u8, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08];
+/// assert_eq!(fletcher32(&input), 0x1E28_1014);
+/// ```
 pub fn fletcher32(data: &[u8]) -> u32 {
     let mut s1: u32 = 0;
     let mut s2: u32 = 0;

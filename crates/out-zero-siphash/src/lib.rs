@@ -135,6 +135,13 @@ impl SipHash {
 }
 
 /// Compute SipHash-2-4 over `data` with `key`.
+///
+/// ```
+/// use out_zero_siphash::siphash24;
+///
+/// let key: [u8; 16] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+/// assert_eq!(siphash24(&key, b""), 0x726F_DB47_DD0E_0E31);
+/// ```
 pub fn siphash24(key: &[u8; 16], data: &[u8]) -> u64 {
     let mut h = SipHash::new(key, 2, 4);
     h.update(data);

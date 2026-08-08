@@ -44,6 +44,14 @@ pub const fn decoded_len(input_len: usize) -> usize {
 /// Encode `input` as hexadecimal into `output` using `case`.
 ///
 /// Returns the encoded text as a `&str` (hex output is always ASCII).
+///
+/// ```
+/// use out_zero_hex::{encode, Case};
+///
+/// let mut buf = [0u8; 8];
+/// let encoded = encode(b"\xDE\xAD\xBE\xEF", Case::Upper, &mut buf).unwrap();
+/// assert_eq!(encoded, "DEADBEEF");
+/// ```
 pub fn encode<'a>(input: &[u8], case: Case, output: &'a mut [u8]) -> Result<&'a str, Error> {
     let needed = encoded_len(input.len());
     if output.len() < needed {

@@ -1,0 +1,75 @@
+[package]
+name = "tpt-zero-bytes-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+out-zero-ip = { path = "../crates/out-zero-ip" }
+tpt-zero-cidr = { path = "../crates/tpt-zero-cidr" }
+out-zero-mac = { path = "../crates/out-zero-mac" }
+out-zero-uuid = { path = "../crates/out-zero-uuid" }
+tpt-zero-base85 = { path = "../crates/tpt-zero-base85" }
+out-zero-varint = { path = "../crates/out-zero-varint" }
+out-zero-cobs = { path = "../crates/out-zero-cobs" }
+out-zero-base64 = { path = "../crates/out-zero-base64" }
+out-zero-hex = { path = "../crates/out-zero-hex" }
+
+[[bin]]
+name = "ip_parse"
+path = "fuzz_targets/ip_parse.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "cidr_parse"
+path = "fuzz_targets/cidr_parse.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "mac_parse"
+path = "fuzz_targets/mac_parse.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "uuid_parse"
+path = "fuzz_targets/uuid_parse.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "base85"
+path = "fuzz_targets/base85.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "varint"
+path = "fuzz_targets/varint.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "cobs"
+path = "fuzz_targets/cobs.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "base64"
+path = "fuzz_targets/base64.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "hex"
+path = "fuzz_targets/hex.rs"
+test = false
+doc = false

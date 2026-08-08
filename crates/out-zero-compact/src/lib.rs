@@ -35,6 +35,16 @@ pub const fn encoded_len(value: u64) -> usize {
 /// Encode `value` into `output`.
 ///
 /// Returns the slice of `output` that was written.
+///
+/// ```
+/// use out_zero_compact::encode;
+///
+/// let mut buf = [0u8; 9];
+/// let small = encode(5, &mut buf).unwrap();
+/// assert_eq!(small, &[5]);
+/// let large = encode(0x1_0000, &mut buf).unwrap();
+/// assert_eq!(large, &[251, 0x00, 0x01, 0x00, 0x00]);
+/// ```
 pub fn encode(value: u64, output: &mut [u8]) -> Result<&mut [u8], Error> {
     let needed = encoded_len(value);
     if output.len() < needed {

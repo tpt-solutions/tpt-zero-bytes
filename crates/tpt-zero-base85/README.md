@@ -1,10 +1,18 @@
 # tpt-zero-base85
 
-Z85 (ZeroMQ RFC 32) Base85 encoding/decoding into caller-supplied
-buffers. `#![no_std]`, no heap allocation, no external dependencies. Part
-of the
+Z85 (ZeroMQ RFC 32) Base85 encoding/decoding into caller-supplied buffers.
+`base85`, `ascii85`, and `base85-simd` all expose `String`/`Vec`-returning
+APIs (std/alloc) with no `no_std` or no-alloc mode; this crate does the
+opposite — it writes into buffers you own, so it runs bare-metal and on WASM
+with zero allocation. `#![no_std]`, no heap allocation, no external
+dependencies. Part of the
 [`tpt-zero-bytes`](https://github.com/tpt-solutions/tpt-zero-bytes)
 foundational layer.
+
+[![crates.io](https://img.shields.io/crates/v/tpt-zero-base85.svg)](https://crates.io/crates/tpt-zero-base85)
+[![docs.rs](https://docs.rs/tpt-zero-base85/badge.svg)](https://docs.rs/tpt-zero-base85)
+[![CI](https://github.com/tpt-solutions/tpt-zero-bytes/actions/workflows/ci.yml/badge.svg)](https://github.com/tpt-solutions/tpt-zero-bytes/actions/workflows/ci.yml)
+[![License](https://img.shields.io/crates/l/tpt-zero-base85.svg)](LICENSE-MIT)
 
 ## API
 
@@ -30,13 +38,6 @@ let mut out = [0u8; 8];
 let decoded = decode(encoded.as_bytes(), &mut out).unwrap();
 assert_eq!(decoded, &input[..]);
 ```
-
-## Differentiator
-
-`base85`, `ascii85`, and `base85-simd` all expose `String`/`Vec`-returning
-APIs (std/alloc) with no `no_std` or no-alloc mode. This crate does the
-opposite: it writes into buffers you own, so it runs bare-metal and on
-WASM with zero allocation.
 
 ## License
 

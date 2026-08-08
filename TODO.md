@@ -110,7 +110,8 @@ accordingly (directories, `Cargo.toml` `name`, and READMEs) — see
       - [x] `tpt-zero-bloom` — stack-only, const-sized `Bloom<M, K>`; the
             alloc-free niche `bloomfilter`/`fastbloom` don't fill.
       - [x] `tpt-zero-bitset` — stack-only, const-generic `BitSet<N>`;
-            lighter than `bitvec`, no-alloc unlike `fixedbitset`/`bit-set`.
+            zero-dep `no_std` alternative to heap-backed `bitvec`/`fixedbitset`
+            (storage is one `u32` per bit to stay stable-`const`-generic).
       - [x] `tpt-zero-mem` — minimal secure zeroing with one documented
             `unsafe`; no-dep alternative to `zeroize`.
       - [x] `tpt-zero-base85` — Z85 into caller buffers; `base85`/`ascii85`/
@@ -125,7 +126,7 @@ accordingly (directories, `Cargo.toml` `name`, and READMEs) — see
       `out-zero-checksum`, `out-zero-fnv`, `out-zero-siphash`,
       `out-zero-murmur`, `out-zero-xxhash`, `out-zero-cobs`,
       `out-zero-bitfield`, `out-zero-uuid`, `out-zero-mac`, `out-zero-ip`.
-- [ ] Each published crate's README leads with the differentiator and an
+- [x] Each published crate's README leads with the differentiator and an
       explicit "vs the incumbent" note.
 - [ ] **Manual, user-run step (not automated by an agent):** `cargo login`
       + `cargo publish -p <crate>` for the 6 crates above (order doesn't
@@ -157,3 +158,97 @@ the same test that justified publishing bloom/bitset/mem.
        (not just round-trips), and cross-compile against
        `thumbv6m-none-eabi` / `wasm32-unknown-unknown` like the rest of the
        workspace.
+
+## Phase 8: Correctness fixes (post-implementation bug squash)
+
+Verified against external/canonical reference implementations and source. All
+items below are complete; detailed write-ups live in `CHANGELOG.md`
+(`## [Unreleased]` → `### Fixed`).
+
+- [x] `out-zero-ip`: `Ipv6::format` no longer emits an invalid double `::`.
+       Compression now follows RFC 5952 — the single longest run of zero
+       segments is elided (first on ties) — and the result always round-trips
+       through `Ipv6::parse`. (`crates/out-zero-ip`)
+- [x] `tpt-zero-bloom`: `insert`/`contains` no longer panic (divide-by-zero)
+       when `M == 0`; docs corrected — `Bloom<M, K>` stores `M` *bytes*
+       (`M * 8` bits), not `M` bits. (`crates/tpt-zero-bloom`)
+- [x] `tpt-zero-bitset`: corrected misleading "highly optimized / lighter
+       than bitvec" claims in README + workspace docs. `BitSet<N>` stores one
+       `u32` per bit (`N * 4` bytes) to stay `const`-generic on stable Rust;
+       it is a dependency-free `no_std` alternative to heap-backed `bitvec`/
+       `fixedbitset`, not a smaller/packed one. (`crates/tpt-zero-bitset`)
+- [x] `tpt-zero-mem`: added `ct_eq`, a constant-time slice comparison for
+       secrets (keys, MACs, passwords); documented that `cmp` is *not*
+       constant-time. (`crates/tpt-zero-mem`)
+- [x] `tpt-zero-base85`: `encoded_len`/`decoded_len` docs no longer falsely
+       claim to panic; they floor-divide and `encode`/`decode` reject
+       mis-sized inputs. (`crates/tpt-zero-base85`)
+- [x] `out-zero-murmur`: `murmur3_x86_128` now matches the canonical
+       MurmurHash3_x86_128 (Austin Appleby's SMHasher `MurmurHash3.cpp`).
+       Fixed two wrong constants: `C2_128` was `0xAB0E_6599` (→ `0xAB0E_9789`)
+       and the `h2` body-mix constant was `0x0BCA_A747` (→ `0x0BCC_C9FD`).
+       Verified against an independent canonical-constant implementation for
+       empty, sub-block, and multi-block inputs. (`crates/out-zero-murmur`)
+- [x] Verified `tpt-zero-checkdigit` MOD 11-2 / MOD 37-2 against ISO/IEC
+       7064: confirmed correct (validate == 1 for mixed alnum inputs, e.g.
+       `G123489654321` → `Y`, `0794` → `0`); no change required.
+       (`crates/tpt-zero-checkdigit`)
+
+## Phase 9: Adoption, DX, and hardening pass (platform review, 2026-08-08)
+
+Identified by a full platform review (no bugs / stub crates / TODO markers found;
+workspace is otherwise clean). Grouped into the four areas the review covered.
+
+### 9.1 Adoption polish
+- [x] `tpt-zero-bitset`: `Cargo.toml` `description` still reads "highly optimized"
+      even though the Phase 8 fix corrected this exact claim in the README/docs —
+      update the description to match ("zero-dep `no_std` alternative to
+      `bitvec`/`fixedbitset`", not a performance claim). (`crates/tpt-zero-bitset`)
+- [x] Normalize the "leads with differentiator" pattern across all 6 published
+      crates: `tpt-zero-checkdigit`, `tpt-zero-cidr`, `tpt-zero-base85` currently
+      have their differentiator in a trailing `## Differentiator` section instead
+      of leading like `tpt-zero-bitset`/`tpt-zero-bloom`/`tpt-zero-mem` already do
+      — fold it into the opening paragraph and drop the trailing section. Closes
+      the last open Phase 6 item.
+- [x] Add crates.io/docs.rs/license/CI-status badges to the root `README.md` and
+      each of the 6 published crate READMEs.
+- [x] Add a "Quick start" section to the root `README.md` (a `cargo add` line +
+      runnable snippet) and a compact "at a glance" table for the 6 published
+      crates, so a visitor doesn't need to click into a crate directory first.
+
+- [x] Add one `examples/*.rs` per published crate (`tpt-zero-bloom`,
+      `tpt-zero-bitset`, `tpt-zero-mem`, `tpt-zero-base85`, `tpt-zero-cidr`,
+      `tpt-zero-checkdigit`), runnable via `cargo run --example NAME -p CRATE`.
+
+### 9.2 Doc-test coverage
+- [x] Add real (non-`ignore`) rustdoc `///` examples to each crate's `src/lib.rs`
+      (ported from the existing README example) so `cargo test --doc` actually
+      exercises usage and docs.rs renders verified snippets. Currently zero
+      crates have a working doctest — even `out-zero-bitfield`'s only in-source
+      example is fenced ` ```ignore ` and is skipped. Do the 6 published crates
+      first, then the 17 internal crates.
+
+### 9.3 CI & release hardening
+- [x] Add an MSRV CI job pinned to `1.85.0` (matching `workspace.package.
+      rust-version`) — the current `verify` job only ever tests `stable`, so
+      MSRV drift is currently invisible.
+- [x] Add a `cargo-semver-checks` CI job scoped to the 6 published crates to
+      catch accidental breaking API changes before publish.
+- [x] Add Criterion `benches/` for the crates whose pitch includes a
+      performance/size claim (`tpt-zero-bitset`, `tpt-zero-bloom`,
+      `tpt-zero-base85`, `tpt-zero-checkdigit`) — `criterion` is already a
+      declared dev-dependency but currently unused — plus a CI step that
+      compiles/smoke-runs them (not gated on perf deltas).
+
+### 9.4 Fuzzing & contributor scaffolding
+- [x] Add `cargo-fuzz` targets for the crates that parse untrusted byte/string
+      input: `out-zero-ip`, `tpt-zero-cidr`, `out-zero-mac`, `out-zero-uuid`,
+      `tpt-zero-base85`, `out-zero-varint`, `out-zero-cobs`, `out-zero-base64`,
+      `out-zero-hex`.
+- [x] Add root `CONTRIBUTING.md` (local dev loop, and how to add a new crate
+      following the `tpt-zero-*` vs `out-zero-*` naming/publish convention from
+      Phase 6).
+- [x] Add `.github/ISSUE_TEMPLATE/bug_report.md`,
+      `.github/ISSUE_TEMPLATE/new_crate_proposal.md`, and
+      `.github/PULL_REQUEST_TEMPLATE.md`.
+- [x] Add `CODE_OF_CONDUCT.md` (Contributor Covenant).

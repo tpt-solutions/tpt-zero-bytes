@@ -56,6 +56,13 @@ impl Ipv4 {
     }
 
     /// Parse a dotted-decimal IPv4 address.
+    ///
+    /// ```
+    /// use out_zero_ip::Ipv4;
+    ///
+    /// let a = Ipv4::parse(b"192.168.0.1").unwrap();
+    /// assert_eq!(a.octets(), [192, 168, 0, 1]);
+    /// ```
     pub fn parse(input: &[u8]) -> Result<Self, Error> {
         let mut octets = [0u8; 4];
         let mut part = 0u32;
@@ -284,30 +291,53 @@ impl Ipv6 {
 
     /// Format the address with `::` zero-run compression into `out` (39
     /// bytes), returning the written slice.
+    ///
+    /// Compression follows RFC 5952: the single longest run of zero segments
+    /// is elided with `::` (the first such run on ties); all other segments
+    /// are written with single `:` separators, so the result is always
+    /// parseable by [`Ipv6::parse`].
     pub fn format<'a>(&self, out: &'a mut [u8; 39]) -> &'a [u8] {
         let hex = b"0123456789abcdef";
-        let mut oi = 0;
-        let mut i = 0;
+        let seg = &self.segments;
+
+        // Find the longest run of zero segments (first on ties), per RFC 5952.
+        let mut run = usize::MAX;
+        let mut run_len = 0usize;
+        let mut i = 0usize;
         while i < 8 {
-            if i < 7 && self.segments[i] == 0 && self.segments[i + 1] == 0 {
-                let mut run_end = i + 1;
-                while run_end < 8 && self.segments[run_end] == 0 {
-                    run_end += 1;
+            if seg[i] == 0 {
+                let mut end = i + 1;
+                while end < 8 && seg[end] == 0 {
+                    end += 1;
                 }
-                if run_end - i >= 2 {
-                    if i == 0 {
-                        out[oi] = b':';
-                        oi += 1;
-                    }
-                    out[oi] = b':';
-                    oi += 1;
-                    i = run_end;
-                    continue;
+                if end - i > run_len {
+                    run = i;
+                    run_len = end - i;
                 }
+                i = end;
+            } else {
+                i += 1;
             }
-            let val = self.segments[i];
+        }
+        if run_len < 2 {
+            run_len = 0;
+            run = usize::MAX;
+        }
+
+        let mut oi = 0usize;
+        let mut i = 0usize;
+        while i < 8 {
+            if run_len > 0 && i == run {
+                out[oi] = b':';
+                oi += 1;
+                out[oi] = b':';
+                oi += 1;
+                i += run_len;
+                continue;
+            }
+            let val = seg[i];
             let mut buf = [0u8; 4];
-            let mut len = 0;
+            let mut len = 0usize;
             let mut v = val;
             if v == 0 {
                 buf[0] = b'0';
@@ -324,7 +354,7 @@ impl Ipv6 {
                 out[oi] = buf[len];
                 oi += 1;
             }
-            if i < 7 {
+            if i + 1 < 8 && !(run_len > 0 && i + 1 == run) {
                 out[oi] = b':';
                 oi += 1;
             }
@@ -450,6 +480,35 @@ mod tests {
                 core::str::from_utf8(expected).unwrap()
             );
         }
+    }
+
+    #[test]
+    fn ipv6_format_longest_run_and_no_double_colon() {
+        // Two zero runs: the longest (segments 3..7, length 4) is elided, not
+        // the shorter one (segments 0..1, length 2). Exactly one "::" appears
+        // and the result round-trips.
+        let a = Ipv6::new([0, 0, 1, 0, 0, 0, 0, 1]);
+        let mut buf = [0u8; 39];
+        let s = a.format(&mut buf);
+        let text = core::str::from_utf8(s).unwrap();
+        assert_eq!(text, "0:0:1::1");
+        assert_eq!(s.iter().filter(|&&b| b == b':').count(), 4);
+        assert_eq!(Ipv6::parse(s).unwrap(), a);
+
+        // Leading zero run of length 4 is elided.
+        let a = Ipv6::new([0, 0, 0, 0, 1, 0, 0, 1]);
+        let s = a.format(&mut buf);
+        assert_eq!(core::str::from_utf8(s).unwrap(), "::1:0:0:1");
+
+        let all = Ipv6::from_bytes([0; 16]);
+        let s = all.format(&mut buf);
+        assert_eq!(core::str::from_utf8(s).unwrap(), "::");
+        assert_eq!(Ipv6::parse(s).unwrap(), all);
+
+        let leading = Ipv6::from_bytes([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]);
+        let s = leading.format(&mut buf);
+        assert_eq!(core::str::from_utf8(s).unwrap(), "::1");
+        assert_eq!(Ipv6::parse(s).unwrap(), leading);
     }
 
     #[test]

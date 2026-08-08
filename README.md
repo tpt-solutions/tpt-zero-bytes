@@ -1,5 +1,9 @@
 # tpt-zero-bytes
 
+[![CI](https://github.com/tpt-solutions/tpt-zero-bytes/actions/workflows/ci.yml/badge.svg)](https://github.com/tpt-solutions/tpt-zero-bytes/actions/workflows/ci.yml)
+[![docs.rs](https://img.shields.io/badge/docs.rs-tpt--zero--bytes-blue)](https://docs.rs/tpt-zero-bytes)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
+
 **The foundational layer: pure `core`, zero allocation, maximum speed.**
 
 23 independent, `#![no_std]`, zero-heap-allocation, zero-external-dependency
@@ -11,6 +15,35 @@ every CPU cycle matters.
 Every crate here is independently `cargo add`-able: pulling in CRC32 support
 never drags in the hashing crates, the UUID crate, or anything else. No crate
 in this workspace depends on another.
+
+## Quick start
+
+Add a published crate to your `no_std` project:
+
+```sh
+cargo add tpt-zero-bloom
+```
+
+```rust
+#![no_std]
+
+use tpt_zero_bloom::Bloom;
+
+let mut filter = Bloom::<1024, 4>::new();
+filter.insert(b"apple");
+assert!(filter.contains(b"apple"));
+```
+
+## At a glance — published crates
+
+| Crate | Differentiator (vs the incumbent) | One-liner |
+| --- | --- | --- |
+| [`tpt-zero-bloom`](crates/tpt-zero-bloom) | `bloomfilter`/`fastbloom` need `alloc`; this is stack-only & const-sized | Probabilistic set membership with no heap |
+| [`tpt-zero-bitset`](crates/tpt-zero-bitset) | `bitvec`/`fixedbitset` are heap-backed; this is `no_std` zero-dep | Fixed-size `BitSet<N>` alternative |
+| [`tpt-zero-mem`](crates/tpt-zero-mem) | `zeroize` pulls a proc-macro crate; this is one tiny primitive | Volatile secure zeroing |
+| [`tpt-zero-base85`](crates/tpt-zero-base85) | `base85`/`ascii85` are `String`/`Vec`-only; this writes into your buffer | Z85 into caller buffers |
+| [`tpt-zero-cidr`](crates/tpt-zero-cidr) | `ipnet`/`cidr` build on `std::net::IpAddr`; this is pure `core` | CIDR arithmetic, no `std` |
+| [`tpt-zero-checkdigit`](crates/tpt-zero-checkdigit) | `luhn`/`luhn3` are single-purpose; this bundles the family | Luhn/ISBN/EAN/ISO 7064 |
 
 ## Crates
 
@@ -25,7 +58,7 @@ covered by `core` itself) and are not published.
 | Crate | Purpose |
 | --- | --- |
 | [`tpt-zero-bloom`](crates/tpt-zero-bloom) | Fixed-size Bloom filter for probabilistic set membership |
-| [`tpt-zero-bitset`](crates/tpt-zero-bitset) | Fixed-size, highly optimized bit arrays for state tracking |
+| [`tpt-zero-bitset`](crates/tpt-zero-bitset) | Fixed-size, const-generic bit array; zero-dep `no_std` alternative to heap-backed `bitvec`/`fixedbitset` |
 | [`tpt-zero-mem`](crates/tpt-zero-mem) | Safe, no_std memory utilities including secure (non-elidable) zeroing |
 | [`tpt-zero-base85`](crates/tpt-zero-base85) | Z85 (ZeroMQ RFC 32) Base85 encoding/decoding into caller buffers |
 | [`tpt-zero-cidr`](crates/tpt-zero-cidr) | Pure-core IPv4/IPv6 CIDR and subnet arithmetic (no std::net) |

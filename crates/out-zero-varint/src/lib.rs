@@ -52,6 +52,14 @@ const fn unzigzag(value: u64) -> i64 {
 /// Encode `value` as unsigned LEB128 into `output`.
 ///
 /// Returns the slice of `output` that was written.
+///
+/// ```
+/// use out_zero_varint::encode_u64;
+///
+/// let mut buf = [0u8; 10];
+/// let written = encode_u64(300, &mut buf).unwrap();
+/// assert_eq!(written, &[0xAC, 0x02]);
+/// ```
 pub fn encode_u64(value: u64, output: &mut [u8]) -> Result<&mut [u8], Error> {
     let needed = encoded_len_u64(value);
     if output.len() < needed {

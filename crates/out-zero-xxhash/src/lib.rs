@@ -44,6 +44,13 @@ fn xxh32_merge_round(mut acc: u32, input: u32) -> u32 {
 }
 
 /// Compute XXH32 over `data` with `seed`.
+///
+/// ```
+/// use out_zero_xxhash::xxh32;
+///
+/// assert_eq!(xxh32(b"", 0), 0x02CC_5D05);
+/// assert_eq!(xxh32(b"abc", 0), 0xA4CD_4900);
+/// ```
 pub fn xxh32(data: &[u8], seed: u32) -> u32 {
     let len = data.len();
     let mut h: u32;
